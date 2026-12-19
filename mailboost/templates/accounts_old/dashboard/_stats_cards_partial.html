@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}MailBoost - Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Stats Cards -->
+    {% include 'accounts/dashboard/_stats_cards.html' %}
+</div>
+{% endblock %}

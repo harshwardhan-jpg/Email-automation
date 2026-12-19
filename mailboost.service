@@ -1,0 +1,18 @@
+[Unit]
+Description=MailBoost Django Application
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/path/to/emailauto
+EnvironmentFile=/path/to/emailauto/.env
+ExecStart=/path/to/emailauto/venv/bin/gunicorn --config /path/to/emailauto/gunicorn.conf.py mailboost.wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+ExecStop=/bin/kill -s TERM $MAINPID
+PrivateTmp=true
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

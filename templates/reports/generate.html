@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports | MailBoost{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h3 class="card-title mb-4">Generate Report</h3>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Campaign</label>
+                    <select name="campaign" class="form-select" required>
+                        {% for campaign in campaigns %}
+                        <option value="{{ campaign.pk }}">{{ campaign.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Report Type</label>
+                    <select name="report_type" class="form-select">
+                        <option value="pdf">PDF</option>
+                        <option value="excel">Excel</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Generate Report</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

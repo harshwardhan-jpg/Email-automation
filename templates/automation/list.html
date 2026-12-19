@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Automation | MailBoost{% endblock %}
+
+{% block content %}
+<div class="row mb-3">
+    <div class="col-md-6">
+        <h2>Automation Workflows</h2>
+    </div>
+    <div class="col-md-6 text-end">
+        <a href="{% url 'automation_add' %}" class="btn btn-primary">Add Workflow</a>
+    </div>
+</div>
+<table class="table table-striped">
+    <thead>
+        <tr><th>Name</th><th>Trigger</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        {% for workflow in workflows %}
+        <tr>
+            <td>{{ workflow.name }}</td>
+            <td>{{ workflow.trigger_type }}</td>
+            <td>{{ workflow.status }}</td>
+            <td>
+                <a href="{% url 'automation_edit' workflow.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                <a href="{% url 'automation_delete' workflow.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,108 @@
+accounts/
+├── __init__.py
+├── admin.py
+├── apps.py
+├── migrations/
+│   └── __init__.py
+├── models.py
+├── views.py
+├── urls.py
+├── forms.py
+├── templates/
+│   └── accounts/
+│       ├── login.html
+│       ├── register.html
+│       ├── forgot_password.html
+│       └── profile.html
+└── tests.py
+
+subscribers/
+├── __init__.py
+├── admin.py
+├── apps.py
+├── migrations/
+│   └── __init__.py
+├── models.py
+├── views.py
+├── urls.py
+├── forms.py
+├── templates/
+│   └── subscribers/
+└── tests.py
+
+campaigns/
+├── __init__.py
+├── admin.py
+├── apps.py
+├── migrations/
+│   └── __init__.py
+├── models.py
+├── views.py
+├── urls.py
+├── forms.py
+├── templates/
+│   └── campaigns/
+└── tests.py
+
+templates_manager/
+├── __init__.py
+├── admin.py
+├── apps.py
+├── migrations/
+│   └── __init__.py
+├── models.py
+├── views.py
+├── urls.py
+├── forms.py
+├── templates/
+│   └── email_templates/
+└── tests.py
+
+automation/
+├── __init__.py
+├── admin.py
+├── apps.py
+├── migrations/
+│   └── __init__.py
+├── models.py
+├── views.py
+├── urls.py
+├── forms.py
+├── templates/
+│   └── automation/
+└── tests.py
+
+analytics/
+├── __init__.py
+├── admin.py
+├── apps.py
+├── migrations/
+│   └── __init__.py
+├── models.py
+├── views.py
+├── urls.py
+├── forms.py
+└── tests.py
+
+reports/
+├── __init__.py
+├── admin.py
+├── apps.py
+├── migrations/
+│   └── __init__.py
+├── models.py
+├── views.py
+├── urls.py
+├── forms.py
+└── tests.py
+
+notifications/
+├── __init__.py
+├── admin.py
+├── apps.py
+├── migrations/
+│   └── __init__.py
+├── models.py
+├── views.py
+├── urls.py
+└── tests.py

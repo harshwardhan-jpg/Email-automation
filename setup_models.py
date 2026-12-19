@@ -1,0 +1,42 @@
+import os
+
+root = r'C:\Users\harshwardhan\Documents\emailauto\mailboost'
+
+# accounts/models.py
+with open(os.path.join(root, 'accounts', 'models.py'), 'w') as f:
+    f.write("from django.db import models\n")
+    f.write("from django.contrib.auth.models import User\n\n")
+    f.write("\n")
+    f.write('class UserProfile(models.Model):\n')
+    f.write('    """Extended user profile for MailBoost."""\n')
+    f.write('    USER_TYPE_CHOICES = [\n')
+    f.write("        ('admin', 'Admin'),\n")
+    f.write("        ('user', 'Regular User'),\n")
+    f.write("    ]\n\n")
+    f.write('    user = models.OneToOneField(User, on_delete=models.CASCADE)\n')
+    f.write("    user_type = models.CharField(max_length=10, choices=USER_TYPE_CHOICES, default='user')\n")
+    f.write("    phone_number = models.CharField(max_length=20, blank=True)\n")
+    f.write("    company_name = models.CharField(max_length=100, blank=True)\n")
+    f.write("    address = models.CharField(max_length=200, blank=True)\n")
+    f.write("    profile_picture = models.ImageField(upload_to='profiles/', blank=True, null=True)\n")
+    f.write("    is_email_verified = models.BooleanField(default=False)\n")
+    f.write("    date_joined = models.DateTimeField(auto_now_add=True)\n")
+    f.write("    last_login_ip = models.GenericIPAddressField(blank=True, null=True)\n\n")
+    f.write('    def __str__(self):\n')
+    f.write("        return f\"{self.user.username} - {self.user_type}\"\n\n")
+    f.write('    class Meta:\n')
+    f.write("        verbose_name = 'User Profile'\n")
+    f.write("        verbose_name_plural = 'User Profiles'\n\n")
+    f.write("\n")
+    f.write('class UserSession(models.Model):\n')
+    f.write('    """User session tracking."""\n')
+    f.write('    user = models.ForeignKey(User, on_delete=models.CASCADE)\n')
+    f.write("    session_key = models.CharField(max_length=40)\n")
+    f.write("    ip_address = models.GenericIPAddressField(blank=True, null=True)\n")
+    f.write("    user_agent = models.TextField(blank=True)\n")
+    f.write("    created_at = models.DateTimeField(auto_now_add=True)\n")
+    f.write("    expired_at = models.DateTimeField(blank=True, null=True)\n\n")
+    f.write('    def __str__(self):\n')
+    f.write("        return f\"Session for {self.user.username} - {self.session_key[:8]}...\"\n")
+
+print('accounts/models.py created')

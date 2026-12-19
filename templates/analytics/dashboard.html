@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Analytics | MailBoost{% endblock %}
+
+{% block content %}
+<div class="row mb-3">
+    <div class="col-md-6">
+        <h2>Analytics Dashboard</h2>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <h5>Campaigns</h5>
+                <ul class="list-group">
+                    {% for campaign in campaigns %}
+                    <li class="list-group-item">{{ campaign.name }} - {{ campaign.subject }}</li>
+                    {% empty %}
+                    <li class="list-group-item text-muted">No campaigns found.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

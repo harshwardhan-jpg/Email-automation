@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}MailBoost - Email Marketing Automation{% endblock %}
+
+{% block content %}
+<div class="row min-vh-100">
+    <div class="col-12 col-md-6 d-flex align-items-center justify-content-center py-5">
+        <div class="w-100 text-center md:w-auto px-5">
+            <!-- Logo -->
+            <div class="mb-4">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <circle cx="8.5" cy="8.5" r="7.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                </svg>
+            </div>
+            
+            <!-- Hero Content -->
+            <h1 class="display-4 mb-3">Make Every Email Count with MailBoost.</h1>
+            <p class="lead mb-4">A modern, responsive Email Marketing Automation Platform for businesses, marketers and organizations. Create professional email campaigns, manage subscribers, design templates, schedule delivery and monitor performance.</p>
+            
+            <div class="d-flex gap-2 justify-content-center">
+                <a href="{% url 'register' %}" class="btn btn-primary btn-lg px-4">Get Started</a>
+                <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg px-4">Login</a>
+            </div>
+            
+            <!-- Features Section -->
+            <div class="mt-5 pt-5 border-top">
+                <h5 class="mb-3">Why Choose MailBoost?</h5>
+                <div class="row g-3">
+                    <div class="col-6">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v4M12 2v.01M12 22v-4M12 22v-.01M4.93 4.93l2.83 2.83a1 1 0 0 1 1.42 0l2.12-2.12a1 1 0 0 1 1.42 1.42L19.41 7.83a1 1 0 0 1 0 1.41l-2.12 2.12a1 1 0 0 1-1.42 0l-2.83-2.83a1 1 0 0 1 0-1.42z"/>
+                            <line x1="1" y1="19" x2="4" y2="19"/>
+                            <line x1="3" y1="17" x2="7" y2="17"/>
+                            <line x5="5" y1="7" x2="19" y2="7"/>
+                            <line x1="3" y1="13" x2="21" y2="13"/>
+                        </svg>
+                        <h6>Professional Templates</h6>
+                        <p class="text-muted small">Pre-designed templates for every occasion</p>
+                    </div>
+                    <div class="col-6">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 8 12 12 17"/>
+                            <polyline points="20 10 18 15 12 10"/>
+                        </svg>
+                        <h6>Scheduling</h6>
+                        <p class="text-muted small">Schedule campaigns for future delivery</p>
+                    </div>
+                </div>
+                <div class="row g-3 mt-3">
+                    <div class="col-6">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <line x1="9" y1="9" x2="9.01" y2="9"/>
+                            <line x1="15" y1="9" x2="15.01" y2="9"/>
+                        </svg>
+                        <h6>Analytics</h6>
+                        <p class="text-muted small">Track open rates, clicks and conversions</p>
+                    </div>
+                    <div class="col-6">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v4m0 10v4M4.93 4.93L2 2m15.73 15.73L2 2M2 12h4M6 8h12c1.1 0 2 .9 2 2v4c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2z"/>
+                        </svg>
+                        <h6>Automation</h6>
+                        <p class="text-muted small">Set up automated email workflows</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Side - Dashboard Preview -->
+        <div class="col-12 col-md-6 border-start border-primary pe-5">
+            <h4 class="mb-3">Quick Stats</h4>
+            <div class="row">
+                <div class="col-6 mb-3">
+                    <div class="card text-white bg-primary py-2 px-3 rounded">
+                        <div class="mb-1">Campaigns</div>
+                        <div class="h5">128</div>
+                    </div>
+                </div>
+                <div class="col-6 mb-3">
+                    <div class="card text-white bg-success py-2 px-3 rounded">
+                        <div class="mb-1">Sent This Month</div>
+                        <div class="h5">3,452</div>
+                    </div>
+                </div>
+                <div class="col-6 mb-3">
+                    <div class="card text-white bg-info py-2 px-3 rounded">
+                        <div class="mb-1">Open Rate</div>
+                        <div class="h5">45%</div>
+                    </div>
+                </div>
+                <div class="col-6 mb-3">
+                    <div class="card text-white bg-warning py-2 px-3 rounded">
+                        <div class="mb-1">Click Rate</div>
+                        <div class="h5">12%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

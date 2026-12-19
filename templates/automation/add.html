@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Automation | MailBoost{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h3 class="card-title mb-4">Create Automation Workflow</h3>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Trigger Type</label>
+                    <select name="trigger_type" class="form-select">
+                        <option value="subscribe">On Subscribe</option>
+                        <option value="unsubscribe">On Unsubscribe</option>
+                        <option value="date">On Specific Date</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email Template</label>
+                    <select name="email_template" class="form-select">
+                        {% for t in templates %}
+                        <option value="{{ t.pk }}">{{ t.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Delay Duration (hours)</label>
+                    <input type="number" name="delay_duration" class="form-control" value="0">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <select name="status" class="form-select">
+                        <option value="draft">Draft</option>
+                        <option value="active">Active</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Workflow</button>
+                <a href="{% url 'automation_list' %}" class="btn btn-outline-secondary ms-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+MailBoost Project
+=================
+
+This directory will contain the complete MailBoost Email Marketing Automation Platform.
+
+Structure:
+- manage.py - Django command line utility
+- mailboost/ - Django project package
+  - __init__.py
+  - settings.py
+  - urls.py
+  - wsgi.py
+  - asgi.py
+- accounts/ - User authentication and profiles
+- subscribers/ - Subscriber management
+- campaigns/ - Email campaign management
+- templates_manager/ - Email template management
+- automation/ - Email automation workflows
+- analytics/ - Campaign analytics
+- reports/ - Report generation
+- notifications/ - In-app notifications
+- static/ - CSS, JavaScript, images
+- media/ - User uploaded files
+- templates/ - Base HTML templates
+- requirements.txt - Python dependencies
+- .env.example - Environment variables example

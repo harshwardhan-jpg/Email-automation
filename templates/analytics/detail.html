@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Analytics Detail | MailBoost{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h3 class="card-title mb-4">Analytics Detail</h3>
+            <table class="table">
+                <thead><tr><th>Date</th><th>Metric</th><th>Value</th></tr></thead>
+                <tbody>
+                    {% for a in analytics %}
+                    <tr><td>{{ a.date }}</td><td>Sent</td><td>{{ a.emails_sent }}</td></tr>
+                    {% empty %}
+                    <tr><td colspan="3" class="text-muted">No analytics data.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

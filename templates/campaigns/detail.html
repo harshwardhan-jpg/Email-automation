@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Campaign Detail | MailBoost{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h3 class="card-title mb-4">{{ campaign.name }}</h3>
+            <p><strong>Subject:</strong> {{ campaign.subject }}</p>
+            <p><strong>Status:</strong> {{ campaign.status }}</p>
+            <p><strong>Created:</strong> {{ campaign.created_at }}</p>
+            <a href="{% url 'campaign_list' %}" class="btn btn-outline-secondary">Back to List</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

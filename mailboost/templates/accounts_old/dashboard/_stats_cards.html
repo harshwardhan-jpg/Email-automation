@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}MailBoost - Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Stats Cards -->
+    <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="card stat-card bg-primary text-white">
+            <div class="card-body">
+                <h5 class="card-title">Total Campaigns</h5>
+                <h2 class="card-text">{{ total_campaigns }}</h2>
+                <small class="text-white-50">This month</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="card stat-card bg-success text-white">
+            <div class="card-body">
+                <h5 class="card-title">Active Campaigns</h5>
+                <h2 class="card-text">{{ active_campaigns }}</h2>
+                <small class="text-white-50">Currently running</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="card stat-card bg-info text-white">
+            <div class="card-body">
+                <h5 class="card-title">Total Subscribers</h5>
+                <h2 class="card-text">{{ total_subscribers|intcomma }}</h2>
+                <small class="text-white-50">In all lists</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="card stat-card bg-warning text-white">
+            <div class="card-body">
+                <h5 class="card-title">Contact Lists</h5>
+                <h2 class="card-text">{{ total_lists }}</h2>
+                <small class="text-white-50">Created lists</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="card stat-card bg-success text-white">
+            <div class="card-body">
+                <h5 class="card-title">Emails Sent</h5>
+                <h2 class="card-text">1,247</h2>
+                <small class="text-white-50">Total delivered</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="card stat-card bg-info text-white">
+            <div class="card-body">
+                <h5 class="card-title">Emails Delivered</h5>
+                <h2 class="card-text">1,189</h2>
+                <small class="text-white-50">85% delivery rate</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="card stat-card bg-warning text-white">
+            <div class="card-body">
+                <h5 class="card-title">Failed Emails</h5>
+                <h2 class="card-text">58</h2>
+                <small class="text-white-50">Bounces/unsubscribes</small>
+            </div>
+        </div>
+    </div>
+{% endblock %}

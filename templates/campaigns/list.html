@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Campaigns | MailBoost{% endblock %}
+
+{% block content %}
+<div class="row mb-3">
+    <div class="col-md-6">
+        <h2>Campaigns</h2>
+    </div>
+    <div class="col-md-6 text-end">
+        <a href="{% url 'campaign_add' %}" class="btn btn-primary">Create Campaign</a>
+    </div>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Subject</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for campaign in page_obj %}
+        <tr>
+            <td>{{ campaign.name }}</td>
+            <td>{{ campaign.subject }}</td>
+            <td><span class="badge badge-{{ campaign.status }}">{{ campaign.status }}</span></td>
+            <td>{{ campaign.created_at }}</td>
+            <td>
+                <a href="{% url 'campaign_detail' campaign.pk %}" class="btn btn-sm btn-outline-primary">View</a>
+                <a href="{% url 'campaign_edit' campaign.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                <a href="{% url 'campaign_delete' campaign.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
